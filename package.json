@@ -1,6 +1,6 @@
 {
   "name": "dsh-remote-headless-bridge",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Headless/remote session bridge over HTTP for DSH — trigger isolated DSH sessions via a token-guarded HTTP API. No cloud binding. Built for CI, cron jobs and external system integration.",
   "type": "module",
   "main": "./dist/index.js",
