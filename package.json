@@ -1,0 +1,59 @@
+{
+  "name": "dsh-remote-headless-bridge",
+  "version": "0.1.0",
+  "description": "Headless/remote session bridge over HTTP for DSH — trigger isolated DSH sessions via a token-guarded HTTP API. No cloud binding. Built for CI, cron jobs and external system integration.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "headless",
+    "bridge",
+    "http-api",
+    "automation",
+    "remote"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-transform-types scripts/runTests.mjs",
+    "test:win": "node --experimental-transform-types scripts/runTests.mjs",
+    "prepublishOnly": "npm run typecheck && npm run test:win && npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/liuhange789/dsh-remote-headless-bridge.git"
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.9.3",
+    "vitest": "^1.6.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
